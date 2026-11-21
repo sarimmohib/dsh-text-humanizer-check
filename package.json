@@ -1,0 +1,36 @@
+{
+  "name": "@local/text-humanizer-check",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Humanize text with browser-backed online humanizers and measure AI confidence with ZeroGPT. Includes a DSH skill containing the observed writing patterns that lower detector scores.",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "humanizer",
+    "zerogpt",
+    "ai-detector",
+    "cdp"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs/**",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
