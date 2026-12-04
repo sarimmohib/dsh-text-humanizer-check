@@ -1,0 +1,74 @@
+{
+    "format":  1,
+    "title":  {
+                  "en":  "Sarim\u0027s DSH Plugins",
+                  "zh":  "Sarim 的 DSH 插件"
+              },
+    "description":  {
+                        "en":  "A private index for local DSH plugins distributed straight from GitHub, with no npm publication required.",
+                        "zh":  "从 GitHub 直接分发的本地 DSH 插件私有索引，无需发布到 npm。"
+                    },
+    "metadata":  {
+                     "categories":  {
+                                        "writing":  {
+                                                        "title":  {
+                                                                      "en":  "Writing \u0026 Text",
+                                                                      "zh":  "写作与文本"
+                                                                  }
+                                                    }
+                                    },
+                     "labels":  {
+
+                                },
+                     "sortKeys":  {
+
+                                  }
+                 },
+    "plugins":  [
+                    {
+                        "name":  "dsh-text-humanizer-check",
+                        "title":  {
+                                      "en":  "Text Humanizer \u0026 AI Check",
+                                      "zh":  "文本人性化与 AI 检测"
+                                  },
+                        "description":  {
+                                            "en":  "Humanize writing and drive the ZeroGPT AI score below a target over plain HTTP, with no browser to keep open. Registers the text-humanizing skill plus humanize_check, zerogpt_check and apply_patterns.",
+                                            "zh":  "通过纯 HTTP 人性化文本并将 ZeroGPT 的 AI 分数降到目标值以下，无需保持浏览器开启。"
+                                        },
+                        "icon":  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzEyMzI0YSIvPgogIDxwYXRoIGQ9Ik0yMCA0NCA0MCAyMCIgc3Ryb2tlPSIjN2RkM2EwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Im0xNiAyMCA2IDZtMC02LTYgNiIgc3Ryb2tlPSIjZjRjOTZiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00NSAzOHYxMEgzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2RkM2EwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00NSA0OGExNiAxNiAwIDEgMC00IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGM5NmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==",
+                        "author":  "sarimmohib",
+                        "homepage":  "https://github.com/sarimmohib/dsh-text-humanizer-check#readme",
+                        "repository":  {
+                                           "url":  "https://github.com/sarimmohib/dsh-text-humanizer-check"
+                                       },
+                        "metadata":  {
+                                         "category":  "writing",
+                                         "keywords":  [
+                                                          "humanizer",
+                                                          "zerogpt",
+                                                          "ai-detector"
+                                                      ],
+                                         "labels":  [
+
+                                                    ],
+                                         "sortKeys":  {
+
+                                                      }
+                                     },
+                        "versions":  [
+                                         {
+                                             "version":  "1.3.0",
+                                             "publishTimestamp":  1796419189,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/sarimmohib/dsh-text-humanizer-check",
+                                                            "commit":  "fcadf37db6f5346515c9f8e3aa3ef7a8ac2bb54a"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "\u003e=0.2.2-rc.5"
+                                                         }
+                                         }
+                                     ]
+                    }
+                ]
+}
