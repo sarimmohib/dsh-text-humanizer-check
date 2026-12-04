@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- **Installable by package name.** Renamed from the placeholder scope `@local/text-humanizer-check` to the unscoped `dsh-text-humanizer-check`, so the bundle installs with `dsh plugin add <spec>` instead of a `link:` to a working tree.
+- **Publish metadata.** Dropped `"private": true`, added `publishConfig.access: public`, `repository`, `homepage` and `engines.dsh` (`>=0.2.2-rc.5`), which the plugin market uses to gate compatibility.
+- **Market index.** Ships `market/index.json`, a `format: 1` index that lists the plugin with a `git` source pinned to a commit SHA. That makes a Discover listing work with no npm publication at all.
+- **Bundle patch repointed** at the new name, along with the module header.
+- No runtime behaviour changes: the 1.2.0 no-browser HTTP path is untouched.
+
 ## 1.2.0
 
 - **No browser required for the normal path.** ZeroGPT scoring and humanizeai.io rewriting now run over plain HTTP, so the plugin no longer needs a browser you have open, port 9222, or the dsh-cdp plugin.
