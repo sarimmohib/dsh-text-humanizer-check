@@ -1,7 +1,4 @@
-// Live integration test. Requires dsh-cdp connected with a browser on port 9222.
-// Set WEB_URL to the DSH Web origin if it is not the default.
-process.env.DSH_WEB_URL = process.env.WEB_URL || 'http://127.0.0.1:51554';
-
+// Live integration test. Needs no browser: both services are reached over HTTP.
 const { createTools } = await import('../lib/tools.js');
 const specs = Object.fromEntries(createTools().map((spec) => [spec.name, spec]));
 
@@ -23,7 +20,8 @@ const score = await specs.zerogpt_check.execute({ text: sample, attempts: 3, tar
 assert(typeof score.ai_confidence === 'number', 'numeric confidence returned');
 assert(score.attempts >= 1 && score.attempts <= 3, 'attempt count bounded');
 assert(typeof score.under_target === 'boolean', 'under_target flag returned');
-console.log('  score:', score.ai_confidence + '%', 'attempts:', score.attempts);
+assert(score.engine === 'http', 'scored over HTTP without a browser');
+console.log('  score:', score.ai_confidence + '%', 'attempts:', score.attempts, 'engine:', score.engine);
 
 console.log('--- humanize_check ---');
 const humanized = await specs.humanize_check.execute({

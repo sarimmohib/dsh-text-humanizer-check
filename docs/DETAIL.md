@@ -1,6 +1,6 @@
 # Text humanizer and AI check
 
-Rewrites text with an online humanizer and reports the AI-confidence percentage returned by ZeroGPT. Ships a skill that records the writing patterns and detector quirks learned from repeated testing.
+Rewrites text with an online humanizer and reports the AI-confidence percentage returned by ZeroGPT. Both calls go out over plain HTTP, so nothing depends on a browser being open. Ships a skill that records the writing patterns and detector quirks learned from repeated testing.
 
 ## Use
 
@@ -18,10 +18,16 @@ Ask the assistant to humanize text or check its ZeroGPT score. The matching skil
 - target, max_rounds, attempts - control the retry and verification loops.
 - include_humanized_text - include the rewritten text in the result.
 
+## Transport
+
+- Scoring posts JSON to https://api.zerogpt.com/api/detect/detectText. Browser-shaped headers are required; a bare request is refused with a 403 purchase wall.
+- The humanizeai backend posts the form field aiText to https://www.humanizeai.io/humanize_adv_new1.php.
+- The undetectable backend has no usable HTTP route and gates its free tier behind an account, so it is driven in a private headless Chromium that the plugin launches and discards itself. It is opt-in and reports a clear error when signed out. Your own browser is never attached to.
+
 ## Requirements
 
-A Chromium-family browser with remote debugging on port 9222 and the dsh-cdp plugin connected. The browser may run in the background. Direct HTTP calls to the services return 403 without the browser session.
+No companion plugin and no debugging port. Only the optional undetectable backend or a detector outage needs a Chromium-family browser to be installed; it is auto-detected, or set DSH_HUMANIZER_BROWSER to an explicit path.
 
 ## Limits
 
-ZeroGPT scores vary between runs; a low score is not a guarantee against other detectors. The free humanizer has a per-request word limit, so long text is chunked. Humanizer rewrites can introduce awkward phrasing - review academic work before submitting.
+ZeroGPT scores vary between runs; a low score is not a guarantee against other detectors. The free humanizer has a per-request word limit, so long text is chunked. A fluent rewrite is not automatically a passing one, so always re-score. Humanizer rewrites can introduce awkward phrasing - review academic work before submitting.

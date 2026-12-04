@@ -2,30 +2,27 @@
  * @local/text-humanizer-check
  *
  * Host plugin for DeepSeek Harness. Registers:
- *   - the text-humanizing skill (all observed writing patterns and detector quirks)
+ *   - the text-humanizing skill (observed writing patterns and detector quirks)
  *   - three agent tools: humanize_check, zerogpt_check, apply_patterns
  *
- * All browser work goes through the dsh-cdp plugin's loopback route. The route
- * is discovered from the live webServer origin so restarts on a new port work.
+ * Humanizing and scoring both run over plain HTTP, so no browser the user has
+ * open is involved. The only browser use is a private, throwaway headless
+ * instance that the plugin launches itself for the undetectable backend (and
+ * as a scoring fallback). The dsh-cdp plugin is not required.
  */
 
-import { configureCDP } from './lib/cdp.js';
 import { createTools, createSkillProvider } from './lib/tools.js';
+import { shutdownBrowser } from './lib/browser.js';
 
 export const name = 'text-humanizer-check';
-export const inject = ['tools', 'skills', 'webServer'];
+export const inject = ['tools', 'skills'];
 
 export function apply(ctx) {
-  try {
-    configureCDP(ctx.webServer.getOrigin());
-  } catch {
-    // Fall back to DSH_WEB_URL inside the cdp module.
-    configureCDP(process.env.DSH_WEB_URL);
-  }
-
   ctx.effect(() => ctx.skills.registerProvider(() => createSkillProvider()), 'text-humanizer-check: skill provider');
 
   for (const spec of createTools()) {
     ctx.tools.register(spec);
   }
+
+  ctx.effect(() => () => { shutdownBrowser().catch(() => {}); }, 'text-humanizer-check: headless browser cleanup');
 }

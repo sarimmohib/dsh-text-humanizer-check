@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Text humanizer and AI check",
-    "description": "Rewrite text with online humanizers, measure ZeroGPT AI confidence, and apply the structural writing patterns that lower detector scores. Includes a DSH skill.",
+    "description": "Rewrite text with online humanizers and measure ZeroGPT AI confidence over plain HTTP, with no browser to keep open. Applies the structural writing patterns that lower detector scores. Includes a DSH skill.",
     "detail": "docs/DETAIL.md"
   }
 }

@@ -1,9 +1,9 @@
 {
   "name": "@local/text-humanizer-check",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "Humanize text with browser-backed online humanizers and measure AI confidence with ZeroGPT. Includes a DSH skill containing the observed writing patterns that lower detector scores.",
+  "description": "Humanize text and measure AI confidence with ZeroGPT over plain HTTP, without a browser the user has to keep open. Includes a DSH skill containing the observed writing patterns that lower detector scores.",
   "license": "MIT",
   "keywords": [
     "deepseek-harness",
@@ -11,7 +11,7 @@
     "humanizer",
     "zerogpt",
     "ai-detector",
-    "cdp"
+    "headless"
   ],
   "exports": {
     ".": "./index.js",
