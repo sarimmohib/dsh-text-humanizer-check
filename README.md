@@ -30,17 +30,37 @@ When a browser is genuinely required, the plugin launches its **own** throwaway 
 
 - DeepSeek Harness. No companion plugin is required.
 
-Optionally, for the undetectable.ai backend or if the HTTP detector becomes unreachable:
+Optionally, for the headless scoring fallback if the HTTP detector becomes unreachable:
 
 - A Chromium-family browser installed (Chrome, Edge, Brave, Thorium, Vivaldi). It is detected automatically, or set `DSH_HUMANIZER_BROWSER` to an explicit executable path.
 
 ## Install
 
-Clone this repository, then in a DSH session install the bundle from the cloned directory:
+Install the bundle into the profile you actually run (`desktop`, `web`, …):
 
-    plugin_manager install_bundle target=<absolute path to the cloned folder>
+    dsh plugin --profile desktop add github:sarimmohib/dsh-text-humanizer-check
 
-Restart DSH if the bundle does not activate immediately.
+Then make sure `dsh-text-humanizer-check` is listed in that profile's
+`dsh.profile.bundles` (step 3 of the install skill — the CLI does not always add it).
+Restart DSH; profile changes only take effect in a new process.
+
+Once published to npm you can use the shorter form:
+
+    dsh plugin --profile desktop add dsh-text-humanizer-check
+
+**Discover page.** [`market/index.json`](market/index.json) is a `format: 1` index that
+pins this plugin to a commit SHA over git, so it can be listed in the plugin market
+with no npm publication at all. Add its raw URL to the `plugin-market` row's
+`config.indexes` list in your profile's `cordis.patch.yml`:
+
+    - id: plugin-market
+      name: "@deepseek-ai/dsh-plugin-market"
+      config:
+        indexes:
+          - https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json
+          - https://raw.githubusercontent.com/sarimmohib/dsh-text-humanizer-check/master/market/index.json
+
+`indexes` is a list, so this coexists with the community catalog.
 
 ## Usage
 
