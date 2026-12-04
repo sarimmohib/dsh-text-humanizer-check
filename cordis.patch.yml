@@ -1,4 +1,4 @@
 - insert:
     - id: text-humanizer-check
-      name: '@local/text-humanizer-check'
+      name: 'dsh-text-humanizer-check'
       config: {}

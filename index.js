@@ -1,5 +1,5 @@
 /**
- * @local/text-humanizer-check
+ * dsh-text-humanizer-check
  *
  * Host plugin for DeepSeek Harness. Registers:
  *   - the text-humanizing skill (observed writing patterns and detector quirks)
